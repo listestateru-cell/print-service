@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Портфолио работ | Принт-Сервис Тюмень</title>
+  <meta name="description" content="Примеры работ Принт-Сервис: полиграфия, награды, сувениры, текстиль с печатью. Реальные проекты тюменских компаний.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .portfolio-item {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--color-bg-dark);
+    }
+    .portfolio-item__inner {
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      transition: transform 0.5s ease;
+    }
+    .portfolio-item:hover .portfolio-item__inner { transform: scale(1.06); }
+    .portfolio-item__info {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,58,92,0.95) 0%, transparent 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .portfolio-item:hover .portfolio-item__info { opacity: 1; }
+    .portfolio-item__tag {
+      display: inline-block;
+      background: var(--color-accent);
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: 6px;
+      width: fit-content;
+    }
+    .portfolio-item__title { color: #fff; font-weight: 700; font-size: .9375rem; margin-bottom: 4px; }
+    .portfolio-item__desc { color: rgba(255,255,255,.75); font-size: .8125rem; }
+    /* Показывать тег всегда снизу (без ховера) */
+    .portfolio-item__badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: rgba(26,58,92,.85);
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 100px;
+      backdrop-filter: blur(4px);
+    }
+    .portfolio-item[style*="display: none"] { display: none !important; }
+  </style>
+</head>
+<body>
+
+<!-- ХЕДЕР -->
+<header class="header" id="header">
+  <div class="container">
+    <div class="header__inner">
+      <a href="index.html" class="header__logo">
+        <div class="header__logo-mark"><span>П</span></div>
+        <div class="header__logo-text">
+          <span class="header__logo-main">Принт-Сервис</span>
+          <span class="header__logo-sub">с 2002 года · Тюмень</span>
+        </div>
+      </a>
+      <nav class="header__nav">
+        <ul class="header__nav-list">
+          <li><a href="index.html" class="header__nav-link">Главная</a></li>
+          <li class="header__nav-item">
+            <a href="catalog.html" class="header__nav-link">Продукция
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="mega-menu">
+              <a href="catalog.html#polygraphy" class="mega-menu__item"><div class="mega-menu__icon">📄</div><div><div class="mega-menu__title">Полиграфия</div><div class="mega-menu__desc">Листовки, буклеты, каталоги</div></div></a>
+              <a href="catalog.html#awards" class="mega-menu__item"><div class="mega-menu__icon">🏆</div><div><div class="mega-menu__title">Награды</div><div class="mega-menu__desc">Медали, кубки, грамоты</div></div></a>
+              <a href="catalog.html#souvenirs" class="mega-menu__item"><div class="mega-menu__icon">🎁</div><div><div class="mega-menu__title">Сувениры</div><div class="mega-menu__desc">Значки, магниты, ручки</div></div></a>
+              <a href="catalog.html#textile" class="mega-menu__item"><div class="mega-menu__icon">👕</div><div><div class="mega-menu__title">Текстиль</div><div class="mega-menu__desc">DTF, термотрансфер</div></div></a>
+              <a href="catalog.html#acrylic" class="mega-menu__item"><div class="mega-menu__icon">💎</div><div><div class="mega-menu__title">Оргстекло</div><div class="mega-menu__desc">Таблички, вывески</div></div></a>
+              <a href="catalog.html#services" class="mega-menu__item"><div class="mega-menu__icon">✂️</div><div><div class="mega-menu__title">Услуги</div><div class="mega-menu__desc">Дизайн, резка, ламинирование</div></div></a>
+            </div>
+          </li>
+          <li><a href="portfolio.html" class="header__nav-link active">Портфолио</a></li>
+          <li><a href="about.html" class="header__nav-link">О компании</a></li>
+          <li><a href="contacts.html" class="header__nav-link">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <a href="tel:+73452500303" class="header__phone">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 10.82 19.79 19.79 0 01.01 2.2 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+          +7 (3452) 500-303
+        </a>
+        <a href="contacts.html" class="btn btn--primary btn--sm">Заказать</a>
+      </div>
+      <button class="header__burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul class="mobile-menu__list">
+    <li><a href="index.html" class="mobile-menu__link">🏠 Главная</a></li>
+    <li><a href="catalog.html" class="mobile-menu__link">📦 Каталог</a></li>
+    <li><a href="portfolio.html" class="mobile-menu__link">🖼️ Портфолио</a></li>
+    <li><a href="about.html" class="mobile-menu__link">🏢 О компании</a></li>
+    <li><a href="contacts.html" class="mobile-menu__link">📍 Контакты</a></li>
+  </ul>
+  <div class="mobile-menu__divider"></div>
+  <a href="tel:+73452500303" class="mobile-menu__phone">📞 +7 (3452) 500-303</a>
+</div>
+
+<main class="portfolio-page">
+
+  <!-- ШАПКА -->
+  <div class="portfolio-page-header">
+    <div class="container">
+      <nav class="breadcrumbs" style="padding-top:0;margin-bottom:16px;">
+        <a href="index.html" style="color:rgba(255,255,255,.6)">Главная</a>
+        <span class="breadcrumbs__sep" style="color:rgba(255,255,255,.3)">/</span>
+        <span style="color:#fff">Портфолио</span>
+      </nav>
+      <h1 style="font-size:clamp(1.75rem,4vw,2.5rem);font-weight:800;color:#fff;margin-bottom:8px;">Наши работы</h1>
+      <p style="color:rgba(255,255,255,.7);font-size:1.0625rem;">Реальные проекты для тюменских компаний — полиграфия, награды, сувениры, текстиль</p>
+    </div>
+  </div>
+
+  <!-- ФИЛЬТРЫ И ГАЛЕРЕЯ -->
+  <div class="container">
+    <div style="padding:48px 0;">
+
+      <div class="portfolio__filter" data-aos>
+        <button class="filter-btn active" data-filter="all">Все работы</button>
+        <button class="filter-btn" data-filter="poly">📄 Полиграфия</button>
+        <button class="filter-btn" data-filter="awards">🏆 Награды</button>
+        <button class="filter-btn" data-filter="souv">🎁 Сувениры</button>
+        <button class="filter-btn" data-filter="text">👕 Текстиль</button>
+        <button class="filter-btn" data-filter="acrylic">💎 Оргстекло</button>
+      </div>
+
+      <div class="portfolio-grid">
+
+        <!-- ПОЛИГРАФИЯ -->
+        <div class="portfolio-item" data-category="poly" data-aos>
+          <div class="portfolio-item__inner" style="background:#dbeafe;">📄</div>
+          <span class="portfolio-item__badge">Полиграфия</span>
+          <div class="portfolio-item__info">
+            <span class="portfolio-item__tag">Буклеты</span>
+            <div class="portfolio-item__title">Буклеты для ТРЦ «Кристалл»</div>
+            <div class="portfolio-item__desc">3 сгиба, мелованная бумага 170 г, тираж 5000 шт.</div>
+          </div>
+        </div>
+
+        <div class="portfolio-item" data-category="awards" data-aos data-aos-delay="60">
+          <div class="portfolio-item__inner" style="background:#fef9c3;">🏆</div>
+          <span class="portfolio-item__badge">Награды</span>
+          <div class="portfolio-item__info">
+            <span class="portfolio-item__tag">Кубки</span>
+            <div class="portfolio-item__title">Кубки чемпионата по хоккею</div>
+            <div class="portfolio-item__desc">Металлические, гравировка, высота 30 см, 24 штуки</div>
+          </div>
+        </div>
+
+        <div class="portfolio-item" data-category="text" data-aos data-aos-delay="120">
+          <div class="portfolio-item__inner" style="background:#dcfce7;">👕</div>
+          <span class="portfolio-item__badge">Текстиль</span>
+          <div class="portfolio-item__info">
+            <span class="portfolio-item__tag">DTF-печать</span>
+            <div class="portfolio-item__title">Корпоративные футболки «ТюменьЭнерго»</div>
+            <div class="portfolio-item__desc">150 штук, полноцветный логотип, DTF-печать</div>
+          </div>
+        </div>
+
+        <div class="portfolio-item" data-category="souv" data-aos data-aos-delay="60">
+          <div class="portfolio-item__inner" style="background:#fce7f3;">🎁</div>
+          <span class="portfolio-item__badge">Сувениры</span>
+          <div class="portfolio-item__info">
+            <span class="portfolio-item__tag">Магниты + Значки</span>
+            <div class="portfolio-item__title">Сувениры для городской выставки</div>
+            <div class="portfolio-item__desc">500 магнитов + 300 значков, полноцвет</div>
+          </div>
+        </div>
+
+        <div class="portfolio-item" data-category="poly" data-aos>
+          <div class="portfolio-item__inner" style="background:#ede9fe;">🗞️</div>
+          <span class="portfolio-item__badge">Полиграфия</span>
+          <div class="portfolio-item__info">
+            <span class="portfolio-item__tag">Каталог</span>
+            <div class="portfolio-item__title">Каталог продукции завода «МеталлТюмень»</div>
+            <div class="portfolio-item__desc">200 страниц, клеевое скрепление, тираж 500 экз.</div>
+          </div>
+        </div>
+
+        <div class="portfolio-item" data-category="awards" data-aos data-aos-delay="80">
+          <div class="portfolio-item__inner" style="background:#d1fae5;">🥇</div>
+          <span class="portfolio-item__badge">Награды</span>
+          <div class="portfolio-item__info">
+            <span class="portfolio-item__tag">Медали</span>
+            <div class="portfolio-item__title">Медали олимпиады школьников</div>
+            <div class="portfolio-item__desc">Металл + эмаль, шелкография, 180 штук</div>
+          </div>
+        </div>
+
+        <div class="portfolio-item" data-category="acrylic" data-aos data-aos-delay="40">
+          <div class="portfolio-item__inner" style="background:#e0f2fe;">🪟</div>
+          <span class="portfolio-item__badge">Оргстекло</span>
+          <div class="portfolio-item__info">
+            <span class="portfolio-item__tag">Таблички</span>
+            <div class="portfolio-item__title">Навигационные таблички для бизнес-центра</div>
+            <div class="portfolio-item__desc">Акрил 5 мм, лазерная гравировка, 45 штук</div>
+          </div>
+        </div>
+
+        <div class="portfolio-item" data-category="text" data-aos data-aos-delay="100">
+          <div class="portfolio-item__inner" style="background:#fff7ed;">☕</div>
+          <span class="portfolio-item__badge">Текстиль</span>
+          <div class="portfolio-item__info">
+            <span class="portfolio-item__tag">Кружки</span>
+            <div class="portfolio-item__title">Корпоративные кружки банка «Запсибкомбанк»</div>
+            <div class="portfolio-item__desc">Сублимация, 300 штук, логотип + слоган</div>
+          </div>
+        </div>
+
+        <div class="portfolio-item" data-category="poly" data-aos data-aos-delay="80">
+          <div class="portfolio-item__inner" style="background:#fef2f2;">🖼️</div>
+          <span class="portfolio-item__badge">Полиграфия</span>
+          <div class="portfolio-item__info">
+            <span class="portfolio-item__tag">Постеры</span>
+            <div class="portfolio-item__title">Постеры для кинотеатра «Синема Парк»</div>
+            <div class="portfolio-item__desc">Формат А1 и А0, матовая бумага, тираж 50 шт.</div>
+          </div>
+        </div>
+
+        <div class="portfolio-item" data-category="souv" data-aos data-aos-delay="120">
+          <div class="portfolio-item__inner" style="background:#f0fdf4;">🔑</div>
+          <span class="portfolio-item__badge">Сувениры</span>
+          <div class="portfolio-item__info">
+            <span class="portfolio-item__tag">Брелоки</span>
+            <div class="portfolio-item__title">Акриловые брелоки для автосалона</div>
+            <div class="portfolio-item__desc">Прозрачный акрил, лазерная резка, 200 шт.</div>
+          </div>
+        </div>
+
+        <div class="portfolio-item" data-category="awards" data-aos data-aos-delay="60">
+          <div class="portfolio-item__inner" style="background:#fefce8;">📜</div>
+          <span class="portfolio-item__badge">Награды</span>
+          <div class="portfolio-item__info">
+            <span class="portfolio-item__tag">Грамоты</span>
+            <div class="portfolio-item__title">Грамоты для форума «ТюменьАгро 2025»</div>
+            <div class="portfolio-item__desc">Тиснение фольгой, ламинирование, 300 штук</div>
+          </div>
+        </div>
+
+        <div class="portfolio-item" data-category="text" data-aos data-aos-delay="140">
+          <div class="portfolio-item__inner" style="background:#ecfdf5;">🛡️</div>
+          <span class="portfolio-item__badge">Текстиль</span>
+          <div class="portfolio-item__info">
+            <span class="portfolio-item__tag">Шевроны</span>
+            <div class="portfolio-item__title">Шевроны для охранного предприятия</div>
+            <div class="portfolio-item__desc">Сублимация, полноцвет, 500 штук</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-banner__inner" data-aos>
+      <h2 class="cta-banner__title">Хотите такой же результат?</h2>
+      <p class="cta-banner__sub">Расскажите о вашем проекте — рассчитаем стоимость за 1 час</p>
+      <div class="cta-banner__buttons">
+        <a href="tel:+73452500303" class="btn btn--white btn--lg">📞 +7 (3452) 500-303</a>
+        <a href="contacts.html" class="btn btn--outline-white btn--lg">Обсудить проект</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ФУТЕР -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="footer__logo">
+          <a href="index.html" class="header__logo">
+            <div class="header__logo-mark" style="background:rgba(255,255,255,0.1)"><span>П</span></div>
+            <div class="header__logo-text">
+              <span class="header__logo-main" style="color:#fff">Принт-Сервис</span>
+              <span class="header__logo-sub">с 2002 года · Тюмень</span>
+            </div>
+          </a>
+        </div>
+        <p class="footer__tagline">Рекламно-производственная компания. Всё для печати и рекламы — в одном месте.</p>
+        <div class="footer__socials">
+          <a href="https://wa.me/73452500303" class="footer__social">💬</a>
+          <a href="#" class="footer__social">📘</a>
+          <a href="#" class="footer__social">✈️</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Продукция</div>
+        <div class="footer__links">
+          <a href="catalog.html#polygraphy" class="footer__link">📄 Полиграфия</a>
+          <a href="catalog.html#awards" class="footer__link">🏆 Награды</a>
+          <a href="catalog.html#souvenirs" class="footer__link">🎁 Сувениры</a>
+          <a href="catalog.html#textile" class="footer__link">👕 Текстиль</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Компания</div>
+        <div class="footer__links">
+          <a href="about.html" class="footer__link">О компании</a>
+          <a href="portfolio.html" class="footer__link">Портфолио</a>
+          <a href="contacts.html" class="footer__link">Контакты</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Контакты</div>
+        <div class="footer__contact">
+          <div class="footer__contact-item">
+            <span class="footer__contact-icon">📍</span>
+            <div class="footer__contact-text">г. Тюмень, ул. Энергетиков, д. 167, стр. 7</div>
+          </div>
+          <div class="footer__contact-item">
+            <span class="footer__contact-icon">📞</span>
+            <div class="footer__contact-text"><a href="tel:+73452500303">+7 (3452) 500-303</a></div>
+          </div>
+          <div class="footer__contact-item">
+            <span class="footer__contact-icon">🕐</span>
+            <div class="footer__contact-text">Пн–Пт: 9:00–18:00<br>Сб: 10:00–16:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2002–2026 «Принт-Сервис». Все права защищены.</span>
+      <a href="#">Политика конфиденциальности</a>
+    </div>
+  </div>
+</footer>
+
+<div class="floating-btns">
+  <a href="https://wa.me/73452500303" class="floating-btn floating-btn--wa" target="_blank" rel="noopener">
+    <span class="floating-btn__icon">💬</span>
+    <span class="floating-btn__text">WhatsApp</span>
+  </a>
+  <a href="tel:+73452500303" class="floating-btn floating-btn--call">
+    <span class="floating-btn__icon">📞</span>
+    <span class="floating-btn__text">Позвонить</span>
+  </a>
+</div>
+
+<script>
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  if (burger && mobileMenu) {
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('is-active');
+      mobileMenu.classList.toggle('is-open');
+      document.body.style.overflow = mobileMenu.classList.contains('is-open') ? 'hidden' : '';
+    });
+  }
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог продукции | Принт-Сервис Тюмень</title>
+  <meta name="description" content="Каталог продукции Принт-Сервис: полиграфия, награды, сувениры, текстиль, оргстекло. 50+ видов продукции с доставкой по Тюмени.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ХЕДЕР -->
+<header class="header" id="header">
+  <div class="container">
+    <div class="header__inner">
+      <a href="index.html" class="header__logo">
+        <div class="header__logo-mark"><span>П</span></div>
+        <div class="header__logo-text">
+          <span class="header__logo-main">Принт-Сервис</span>
+          <span class="header__logo-sub">с 2002 года · Тюмень</span>
+        </div>
+      </a>
+      <nav class="header__nav">
+        <ul class="header__nav-list">
+          <li class="header__nav-item"><a href="index.html" class="header__nav-link">Главная</a></li>
+          <li class="header__nav-item">
+            <a href="catalog.html" class="header__nav-link active">
+              Продукция
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="mega-menu">
+              <a href="#polygraphy" class="mega-menu__item"><div class="mega-menu__icon">📄</div><div><div class="mega-menu__title">Полиграфия</div><div class="mega-menu__desc">Листовки, буклеты, каталоги</div></div></a>
+              <a href="#awards" class="mega-menu__item"><div class="mega-menu__icon">🏆</div><div><div class="mega-menu__title">Награды</div><div class="mega-menu__desc">Медали, кубки, грамоты</div></div></a>
+              <a href="#souvenirs" class="mega-menu__item"><div class="mega-menu__icon">🎁</div><div><div class="mega-menu__title">Сувениры</div><div class="mega-menu__desc">Значки, магниты, ручки</div></div></a>
+              <a href="#textile" class="mega-menu__item"><div class="mega-menu__icon">👕</div><div><div class="mega-menu__title">Текстиль</div><div class="mega-menu__desc">DTF, термотрансфер</div></div></a>
+              <a href="#acrylic" class="mega-menu__item"><div class="mega-menu__icon">💎</div><div><div class="mega-menu__title">Оргстекло</div><div class="mega-menu__desc">Таблички, вывески</div></div></a>
+              <a href="#services" class="mega-menu__item"><div class="mega-menu__icon">✂️</div><div><div class="mega-menu__title">Услуги</div><div class="mega-menu__desc">Дизайн, резка, ламинирование</div></div></a>
+            </div>
+          </li>
+          <li class="header__nav-item"><a href="portfolio.html" class="header__nav-link">Портфолио</a></li>
+          <li class="header__nav-item"><a href="about.html" class="header__nav-link">О компании</a></li>
+          <li class="header__nav-item"><a href="contacts.html" class="header__nav-link">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <a href="tel:+73452500303" class="header__phone">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 10.82 19.79 19.79 0 01.01 2.2 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+          +7 (3452) 500-303
+        </a>
+        <a href="contacts.html" class="btn btn--primary btn--sm">Заказать</a>
+      </div>
+      <button class="header__burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul class="mobile-menu__list">
+    <li><a href="index.html" class="mobile-menu__link">🏠 Главная</a></li>
+    <li><a href="catalog.html" class="mobile-menu__link">📦 Каталог</a></li>
+    <li><a href="portfolio.html" class="mobile-menu__link">🖼️ Портфолио</a></li>
+    <li><a href="about.html" class="mobile-menu__link">🏢 О компании</a></li>
+    <li><a href="contacts.html" class="mobile-menu__link">📍 Контакты</a></li>
+  </ul>
+  <div class="mobile-menu__divider"></div>
+  <a href="tel:+73452500303" class="mobile-menu__phone">📞 +7 (3452) 500-303</a>
+</div>
+
+<main class="catalog-page">
+
+  <!-- ШАПКА КАТАЛОГА -->
+  <div class="catalog-header">
+    <div class="container">
+      <nav class="breadcrumbs" style="padding-top:0;margin-bottom:16px;">
+        <a href="index.html" style="color:rgba(255,255,255,0.6)">Главная</a>
+        <span class="breadcrumbs__sep" style="color:rgba(255,255,255,0.3)">/</span>
+        <span style="color:#fff">Каталог продукции</span>
+      </nav>
+      <h1 class="catalog-header__title">Каталог продукции</h1>
+      <p class="catalog-header__sub">50+ видов продукции · 12 технологий · Собственное производство в Тюмени</p>
+    </div>
+  </div>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <div class="container">
+    <div class="catalog-layout">
+
+      <!-- БОКОВАЯ НАВИГАЦИЯ -->
+      <aside class="catalog-sidebar">
+        <div class="catalog-sidebar__title">Категории</div>
+        <nav class="catalog-nav">
+          <div class="catalog-nav__item active" data-nav="all">
+            <span class="catalog-nav__icon">📦</span>
+            Все товары
+            <span class="catalog-nav__count">50+</span>
+          </div>
+          <div class="catalog-nav__item" data-nav="polygraphy">
+            <span class="catalog-nav__icon">📄</span>
+            Полиграфия
+            <span class="catalog-nav__count">18</span>
+          </div>
+          <div class="catalog-nav__item" data-nav="awards">
+            <span class="catalog-nav__icon">🏆</span>
+            Награды
+            <span class="catalog-nav__count">8</span>
+          </div>
+          <div class="catalog-nav__item" data-nav="souvenirs">
+            <span class="catalog-nav__icon">🎁</span>
+            Сувениры
+            <span class="catalog-nav__count">10</span>
+          </div>
+          <div class="catalog-nav__item" data-nav="textile">
+            <span class="catalog-nav__icon">👕</span>
+            Текстиль
+            <span class="catalog-nav__count">6</span>
+          </div>
+          <div class="catalog-nav__item" data-nav="acrylic">
+            <span class="catalog-nav__icon">💎</span>
+            Оргстекло
+            <span class="catalog-nav__count">5</span>
+          </div>
+          <div class="catalog-nav__item" data-nav="services">
+            <span class="catalog-nav__icon">✂️</span>
+            Услуги
+            <span class="catalog-nav__count">7</span>
+          </div>
+        </nav>
+
+        <div style="margin-top:32px;padding:20px;background:var(--color-primary);border-radius:var(--radius-md);color:#fff;">
+          <div style="font-weight:700;margin-bottom:8px;">Нужна консультация?</div>
+          <div style="font-size:.875rem;color:rgba(255,255,255,.75);margin-bottom:16px;">Поможем выбрать подходящий вид продукции и рассчитаем стоимость</div>
+          <a href="tel:+73452500303" class="btn btn--white btn--sm" style="width:100%;justify-content:center;">📞 Позвонить</a>
+        </div>
+      </aside>
+
+      <!-- ПРОДУКТЫ -->
+      <div class="catalog-products">
+
+        <!-- ПОЛИГРАФИЯ -->
+        <div id="polygraphy" data-section="polygraphy" style="margin-bottom:48px">
+          <h2 style="font-size:1.5rem;font-weight:800;color:var(--color-primary);margin-bottom:24px;display:flex;align-items:center;gap:10px;">
+            📄 Полиграфия
+          </h2>
+          <div class="catalog-products__grid">
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#e3f0fb;">📄</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Листовки</div>
+                <div class="product-card__desc">Форматы A4, A5, A6. Цифровая и офсетная печать. От 100 шт.</div>
+                <div class="product-card__price">от 2 руб./шт.</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#e8f5e9;">📋</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Буклеты</div>
+                <div class="product-card__desc">Фальцовка: 2 сгиба, 3 сгиба. Мелованная бумага 130–170 г/м²</div>
+                <div class="product-card__price">от 15 руб./шт.</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#fff3e0;">🪪</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Визитки</div>
+                <div class="product-card__desc">Стандарт 90×50 мм. Матовое/глянцевое ламинирование, тиснение.</div>
+                <div class="product-card__price">от 3 руб./шт.</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#fce4ec;">📓</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Каталоги</div>
+                <div class="product-card__desc">Скрепка, клей, пружина. Обложка 300 г, внутренние страницы 130 г.</div>
+                <div class="product-card__price">от 150 руб./шт.</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#ede7f6;">🖼️</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Постеры и плакаты</div>
+                <div class="product-card__desc">Широкоформатная печать до 3 м шириной. Глянец или матт.</div>
+                <div class="product-card__price">от 80 руб./м²</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#e0f2f1;">🗞️</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Методические пособия</div>
+                <div class="product-card__desc">Брошюры, сборники, учебники. Скрепка или клеевое скрепление.</div>
+                <div class="product-card__price">от 90 руб./шт.</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- НАГРАДЫ -->
+        <div id="awards" data-section="awards" style="margin-bottom:48px">
+          <h2 style="font-size:1.5rem;font-weight:800;color:var(--color-primary);margin-bottom:24px;display:flex;align-items:center;gap:10px;">
+            🏆 Награды
+          </h2>
+          <div class="catalog-products__grid">
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#fff8e1;">🏆</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Кубки</div>
+                <div class="product-card__desc">Металлические и пластиковые. Гравировка надписей. Любые размеры.</div>
+                <div class="product-card__price">от 350 руб./шт.</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#e8f5e9;">🥇</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Медали</div>
+                <div class="product-card__desc">Металл, эмаль, лента. Лазерная гравировка или шелкография.</div>
+                <div class="product-card__price">от 180 руб./шт.</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#e3f2fd;">📜</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Грамоты и дипломы</div>
+                <div class="product-card__desc">Полноцветная печать + ламинирование. Тиснение фольгой.</div>
+                <div class="product-card__price">от 50 руб./шт.</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#fce4ec;">🔖</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Плакетки и шильды</div>
+                <div class="product-card__desc">Деревянные, металлические, из оргстекла. С гравировкой.</div>
+                <div class="product-card__price">от 250 руб./шт.</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- СУВЕНИРЫ -->
+        <div id="souvenirs" data-section="souvenirs" style="margin-bottom:48px">
+          <h2 style="font-size:1.5rem;font-weight:800;color:var(--color-primary);margin-bottom:24px;">
+            🎁 Сувениры
+          </h2>
+          <div class="catalog-products__grid">
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#f3e5f5;">📌</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Значки</div>
+                <div class="product-card__desc">Металлические, акриловые, на булавке или магните. От 50 шт.</div>
+                <div class="product-card__price">от 25 руб./шт.</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#e0f7fa;">🧲</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Магниты</div>
+                <div class="product-card__desc">Любая форма и размер. Полноцветная печать, глянцевое покрытие.</div>
+                <div class="product-card__price">от 30 руб./шт.</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#fff3e0;">✏️</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Ручки с логотипом</div>
+                <div class="product-card__desc">Тампопечать или гравировка. Пластик, металл. От 100 шт.</div>
+                <div class="product-card__price">от 35 руб./шт.</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#e8f5e9;">🔑</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Брелоки</div>
+                <div class="product-card__desc">Акрил, металл, дерево. Лазерная гравировка или печать.</div>
+                <div class="product-card__price">от 45 руб./шт.</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- ТЕКСТИЛЬ -->
+        <div id="textile" data-section="textile" style="margin-bottom:48px">
+          <h2 style="font-size:1.5rem;font-weight:800;color:var(--color-primary);margin-bottom:24px;">
+            👕 Текстиль
+          </h2>
+          <div class="catalog-products__grid">
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#e8eaf6;">👕</div>
+              <div class="product-card__body">
+                <div class="product-card__title">DTF-печать на футболках</div>
+                <div class="product-card__desc">Полноцветный рисунок любой сложности. От 1 штуки.</div>
+                <div class="product-card__price">от 250 руб./шт.</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#fce4ec;">🧥</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Термотрансфер</div>
+                <div class="product-card__desc">Нанесение на толстовки, жилеты, сумки. Устойчивость 50+ стирок.</div>
+                <div class="product-card__price">от 180 руб./нанесение</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#e0f2f1;">🛡️</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Шевроны</div>
+                <div class="product-card__desc">Вышивка или сублимация. Любая форма, полноцвет.</div>
+                <div class="product-card__price">от 120 руб./шт.</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#fff8e1;">☕</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Кружки с печатью</div>
+                <div class="product-card__desc">Сублимационная печать. Посудомоечная машина — без проблем.</div>
+                <div class="product-card__price">от 350 руб./шт.</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- ОРГСТЕКЛО -->
+        <div id="acrylic" data-section="acrylic" style="margin-bottom:48px">
+          <h2 style="font-size:1.5rem;font-weight:800;color:var(--color-primary);margin-bottom:24px;">
+            💎 Оргстекло
+          </h2>
+          <div class="catalog-products__grid">
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#e3f0fb;">🪟</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Таблички и вывески</div>
+                <div class="product-card__desc">Прозрачный или цветной акрил. УФ-печать или гравировка.</div>
+                <div class="product-card__price">от 400 руб./шт.</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#e8f5e9;">📐</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Подставки из акрила</div>
+                <div class="product-card__desc">Для меню, ценников, буклетов. Лазерная резка и гравировка.</div>
+                <div class="product-card__price">от 200 руб./шт.</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#fce4ec;">🔲</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Шильдики</div>
+                <div class="product-card__desc">Для оборудования и мебели. Металл, акрил, пластик.</div>
+                <div class="product-card__price">от 150 руб./шт.</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- УСЛУГИ -->
+        <div id="services" data-section="services" style="margin-bottom:48px">
+          <h2 style="font-size:1.5rem;font-weight:800;color:var(--color-primary);margin-bottom:24px;">
+            ✂️ Услуги
+          </h2>
+          <div class="catalog-products__grid">
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#e3f0fb;">🎨</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Разработка дизайна</div>
+                <div class="product-card__desc">Логотип, фирменный стиль, макет для печати. С нуля или доработка.</div>
+                <div class="product-card__price">от 500 руб.</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#fff3e0;">🛡️</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Ламинирование</div>
+                <div class="product-card__desc">Глянец, матт, soft-touch. Форматы до А0. Защита документов.</div>
+                <div class="product-card__price">от 15 руб./А4</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#f3e5f5;">🖨️</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Ризография</div>
+                <div class="product-card__desc">Быстрая черно-белая печать больших тиражей. 1-2 цвета.</div>
+                <div class="product-card__price">от 0.5 руб./шт.</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+            <a href="product.html" class="product-card">
+              <div class="product-card__img" style="background:#e0f2f1;">🔬</div>
+              <div class="product-card__body">
+                <div class="product-card__title">Лазерная резка</div>
+                <div class="product-card__desc">Дерево, акрил, картон, резина. Сложные формы, точность 0.1 мм.</div>
+                <div class="product-card__price">от 200 руб./час</div>
+                <div class="product-card__btn">Подробнее →</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-banner__inner">
+      <h2 class="cta-banner__title">Не нашли нужный продукт?</h2>
+      <p class="cta-banner__sub">Позвоните — подберём решение и рассчитаем стоимость за 1 час</p>
+      <div class="cta-banner__buttons">
+        <a href="tel:+73452500303" class="btn btn--white btn--lg">📞 +7 (3452) 500-303</a>
+        <a href="https://wa.me/73452500303" class="btn btn--outline-white btn--lg" target="_blank">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ФУТЕР -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="footer__logo">
+          <a href="index.html" class="header__logo">
+            <div class="header__logo-mark" style="background:rgba(255,255,255,0.1)"><span>П</span></div>
+            <div class="header__logo-text">
+              <span class="header__logo-main" style="color:#fff">Принт-Сервис</span>
+              <span class="header__logo-sub">с 2002 года · Тюмень</span>
+            </div>
+          </a>
+        </div>
+        <p class="footer__tagline">Рекламно-производственная компания. Всё для печати и рекламы — в одном месте.</p>
+        <div class="footer__socials">
+          <a href="https://wa.me/73452500303" class="footer__social">💬</a>
+          <a href="#" class="footer__social">📘</a>
+          <a href="#" class="footer__social">✈️</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Продукция</div>
+        <div class="footer__links">
+          <a href="#polygraphy" class="footer__link">📄 Полиграфия</a>
+          <a href="#awards" class="footer__link">🏆 Награды</a>
+          <a href="#souvenirs" class="footer__link">🎁 Сувениры</a>
+          <a href="#textile" class="footer__link">👕 Текстиль</a>
+          <a href="#acrylic" class="footer__link">💎 Оргстекло</a>
+          <a href="#services" class="footer__link">✂️ Услуги</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Компания</div>
+        <div class="footer__links">
+          <a href="about.html" class="footer__link">О компании</a>
+          <a href="portfolio.html" class="footer__link">Портфолио</a>
+          <a href="contacts.html" class="footer__link">Контакты</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Контакты</div>
+        <div class="footer__contact">
+          <div class="footer__contact-item">
+            <span class="footer__contact-icon">📍</span>
+            <div class="footer__contact-text">г. Тюмень, ул. Энергетиков, д. 167, стр. 7</div>
+          </div>
+          <div class="footer__contact-item">
+            <span class="footer__contact-icon">📞</span>
+            <div class="footer__contact-text"><a href="tel:+73452500303">+7 (3452) 500-303</a></div>
+          </div>
+          <div class="footer__contact-item">
+            <span class="footer__contact-icon">🕐</span>
+            <div class="footer__contact-text">Пн–Пт: 9:00–18:00<br>Сб: 10:00–16:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2002–2026 «Принт-Сервис». Все права защищены.</span>
+      <a href="#">Политика конфиденциальности</a>
+    </div>
+  </div>
+</footer>
+
+<div class="floating-btns">
+  <a href="https://wa.me/73452500303" class="floating-btn floating-btn--wa" target="_blank" rel="noopener">
+    <span class="floating-btn__icon">💬</span>
+    <span class="floating-btn__text">WhatsApp</span>
+  </a>
+  <a href="tel:+73452500303" class="floating-btn floating-btn--call">
+    <span class="floating-btn__icon">📞</span>
+    <span class="floating-btn__text">Позвонить</span>
+  </a>
+</div>
+
+<script>
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  if (burger && mobileMenu) {
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('is-active');
+      mobileMenu.classList.toggle('is-open');
+      document.body.style.overflow = mobileMenu.classList.contains('is-open') ? 'hidden' : '';
+    });
+  }
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>
