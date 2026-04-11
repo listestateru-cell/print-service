@@ -183,15 +183,24 @@ input, textarea, select { font-family: inherit; }
   text-transform: uppercase;
 }
 .header__logo-img {
-  height: 52px;
+  height: 48px;
+  max-height: 48px;
   width: auto;
+  max-width: 160px;
   display: block;
   object-fit: contain;
+  flex-shrink: 0;
 }
 .footer__logo-img {
-  height: 48px;
+  height: 44px;
+  max-height: 44px;
+  width: auto;
+  max-width: 160px;
   filter: brightness(0) invert(1);
   opacity: 0.9;
+}
+@media (max-width: 767px) {
+  .header__logo-img { height: 38px; max-height: 38px; max-width: 130px; }
 }
 
 .header__nav { flex: 1; }
