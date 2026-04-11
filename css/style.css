@@ -1192,10 +1192,98 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 }
 
 @media (max-width: 767px) {
-  .section { padding: 56px 0; }
-  .section__header { margin-bottom: 40px; }
+  /* === ОБЩЕЕ === */
+  .section { padding: 48px 0; }
+  .section__header { margin-bottom: 32px; }
+
+  /* === HERO === */
+  .hero { padding: 100px 0 60px; min-height: auto; }
+  .hero__inner { gap: 36px; }
+  .hero__title { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+  .hero__subtitle { font-size: 0.9375rem; margin-bottom: 24px; }
+  .hero__buttons { gap: 10px; margin-bottom: 32px; }
+  .hero__buttons .btn { width: 100%; justify-content: center; }
+  .hero__stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .hero__stat { padding: 14px 8px; }
+  .hero__stat-num { font-size: 1.375rem; }
+  .hero__visual { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hero__card { padding: 16px 10px; }
+  .hero__card-icon { font-size: 1.75rem; margin-bottom: 8px; }
+  .hero__card-title { font-size: 0.8125rem; }
+  .hero__card-sub { font-size: 0.75rem; }
+
+  /* === КАТЕГОРИИ === */
+  .categories__grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .category-card { padding: 20px 12px; }
+  .category-card__icon { width: 56px; height: 56px; font-size: 1.5rem; margin-bottom: 10px; }
+  .category-card__title { font-size: 0.875rem; }
+
+  /* === КАК МЫ РАБОТАЕМ === */
+  .steps__timeline { gap: 20px; }
+  .step { flex-direction: row; text-align: left; align-items: flex-start; gap: 16px; }
+  .step__num { flex-shrink: 0; margin-bottom: 0; width: 44px; height: 44px; font-size: 1rem; }
+
+  /* === ТЕХНОЛОГИИ === */
+  .tech__grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .tech-card { padding: 16px; }
+  .tech-card__icon { font-size: 1.375rem; margin-bottom: 8px; }
+  .tech-card__title { font-size: 0.875rem; }
+
+  /* === ПОРТФОЛИО === */
+  .portfolio__grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+  /* === ПРЕИМУЩЕСТВА === */
+  .advantages__grid { gap: 16px; }
+  .advantage-card { padding: 24px 18px; }
+  .advantage-card__num { font-size: 2.25rem; }
+
+  /* === ОТЗЫВЫ === */
+  .review-card { padding: 20px; }
+
+  /* === CTA БАННЕР === */
+  .cta-banner { padding: 56px 0; }
+  .cta-banner__buttons { flex-direction: column; align-items: center; }
+  .cta-banner__buttons .btn { width: 100%; max-width: 320px; justify-content: center; }
+
+  /* === ФУТЕР === */
+  .footer { padding: 40px 0 0; }
+  .footer__grid { gap: 28px; }
+  .footer__bottom { flex-direction: column; text-align: center; gap: 8px; }
+
+  /* === ПЛАВАЮЩИЕ КНОПКИ === */
   .floating-btn__text { display: none; }
-  .floating-btn { padding: 14px; }
+  .floating-btn { padding: 14px; border-radius: 50%; }
+  .floating-btns { bottom: 16px; right: 16px; gap: 10px; }
+
+  /* === КАТАЛОГ === */
+  .catalog-header { padding: 40px 0 28px; }
+  .catalog-sidebar { background: var(--color-bg); border-radius: var(--radius-md); padding: 16px; }
+  .catalog-nav { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  .catalog-nav__item { padding: 8px 12px; font-size: 0.875rem; }
+  .catalog-nav__count { display: none; }
+  .catalog-products__grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .product-card__body { padding: 12px; }
+  .product-card__title { font-size: 0.875rem; }
+
+  /* === СТРАНИЦА ПРОДУКТА === */
+  .product-hero__grid { gap: 24px; }
+
+  /* === КОНТАКТЫ === */
+  .contacts-grid { gap: 24px; }
+
+  /* === ХЛЕБНЫЕ КРОШКИ === */
+  .breadcrumbs { font-size: 0.8125rem; gap: 6px; }
+}
+
+@media (max-width: 480px) {
+  .hero__visual { grid-template-columns: 1fr; }
+  .hero__card:first-child { grid-column: auto; }
+  .catalog-products__grid { grid-template-columns: 1fr; }
+  .portfolio__grid { grid-template-columns: 1fr; }
+  .categories__grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .category-card { padding: 14px 8px; }
+  .category-card__icon { width: 48px; height: 48px; font-size: 1.25rem; }
+  .category-card__sub { display: none; }
 }
 
 /* === FAQ === */
